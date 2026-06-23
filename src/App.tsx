@@ -9,7 +9,7 @@ function App() {
   const [todos, setTodos] = useState<Todo[]>(dummyData);
 
   function setTodoCompleted(id:number, completed:boolean){
-    setTodos((prevTodos) => 
+    setTodos(prevTodos => 
       prevTodos.map(todo => (
         todo.id === id ? {...todo, completed} : todo)));
   }
@@ -25,6 +25,11 @@ function App() {
     ]);
   }
 
+  function removeTodo(id: number){
+    setTodos(prevTodos => 
+      prevTodos.filter(todo => todo.id != id));
+  }
+
   return (
     <main className="py-10 h-screen space-y-5">
       <h1 className="font-bold text-3xl text-center">Your todos:</h1>
@@ -33,7 +38,10 @@ function App() {
         onSubmit={addTodo}/>
         <div className="space-y-2">
           {todos.map(todo => (
-            <TodoItem todo={todo} onCompletedChange={setTodoCompleted}/>
+            <TodoItem 
+            todo={todo} 
+            onCompletedChange={setTodoCompleted} 
+            removeTodo={removeTodo}/>
           ))}
         </div>
       </div>
