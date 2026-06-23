@@ -3,6 +3,7 @@ import { dummyData } from "./data/todos"
 import type { Todo } from "./types/todo";
 import AddTodoForm from "./components/AddTodoForm";
 import TodoList from "./components/TodoList";
+import TodoSummary from "./components/TodoSummary";
 
 function App() {
 
@@ -30,6 +31,12 @@ function App() {
       prevTodos.filter(todo => todo.id != id));
   }
 
+  function deleteAllCompleted() {
+    setTodos(prevTodos =>
+      prevTodos.filter(todo => !todo.completed)
+    );
+  }
+
   return (
     <main className="py-10 h-screen space-y-5 overflow-y-auto">
       <h1 className="font-bold text-3xl text-center">Your todos:</h1>
@@ -41,6 +48,9 @@ function App() {
           onCompletedChange={setTodoCompleted}
           removeTodo={removeTodo}/>
       </div>
+      <TodoSummary 
+        todos={todos}
+        deleteAllCompleted={deleteAllCompleted}/>
     </main>
   )
 }
