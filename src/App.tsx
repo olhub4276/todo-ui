@@ -1,28 +1,40 @@
-import AddTodoForm from "./components/AddTodoForm";
-import TodoList from "./components/TodoList";
-import TodoSummary from "./components/TodoSummary";
-import useTodos from "./hooks/useTodos";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Todos from "./routes/todos/components/Todos";
+import Profile from "./routes/profile/Profile";
+import Home from "./routes/home/Home";
+import NotFound from "./routes/NotFound";
+import Profiles from "./routes/profile/Profiles";
+import Sample from "./routes/sample/Sample";
 
-function App() {
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Home />,
+    errorElement: <NotFound />
+  },
+  {
+    path: '/profiles',
+    element: <Profiles />,
+    children: [
+      {
+        path: '/profiles/:profileId',
+        element: <Profile />
+      }
+    ],
+  },
+  {
+    path: '/todos',
+    element: <Todos />
+  },
+  {
+    path: '/sample',
+    element: <Sample />
+  }
+]);
 
-  const { todos, setTodoCompleted, addTodo, removeTodo, deleteAllCompleted} = useTodos();
+export default function App() {
 
-  return (
-    <main className="py-10 h-screen space-y-5 overflow-y-auto">
-      <h1 className="font-bold text-3xl text-center">Your todos:</h1>
-      <div className="max-w-lg mx-auto bg-slate-100 rounded-md p-5 space-y-6">
-        <AddTodoForm 
-          onSubmit={addTodo}/>
-        <TodoList
-          todos={todos}
-          onCompletedChange={setTodoCompleted}
-          removeTodo={removeTodo}/>
-      </div>
-      <TodoSummary 
-        todos={todos}
-        deleteAllCompleted={deleteAllCompleted}/>
-    </main>
-  )
+  return(
+    <RouterProvider router={router} />
+  );
 }
-
-export default App

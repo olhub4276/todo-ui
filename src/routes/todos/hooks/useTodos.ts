@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { Todo } from "../types/todo";
-import { dummyData } from "../data/todos";
+import type { Todo } from "../../../types/todo";
+import { dummyData } from "../../../data/todos";
 
 export default function useTodos(){
 
