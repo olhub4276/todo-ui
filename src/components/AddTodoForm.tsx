@@ -26,7 +26,8 @@ export default function AddTodoForm({onSubmit} : AddTodoFormProps) {
             className="rounded-s-md grow border border-gray-400 p-2 bg-white"/>
             <button
             type="submit"
-            className="w-16 rounded-e-md bg-slate-900 text-white hover:bg-slate-800 transition-colors">
+            className="w-16 rounded-e-md bg-slate-900 text-white 
+            hover:bg-slate-800 transition-colors">
                 Add
             </button>
         </form>

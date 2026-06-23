@@ -26,7 +26,8 @@ export default function TodoItem({ todo, onCompletedChange, removeTodo}: TodoIte
                     e.stopPropagation(); 
                     removeTodo(todo.id);
                 }}
-                className="ml-auto text-gray-400 hover:text-red-500 p-2 rounded-md hover:bg-red-50 transition-colors">
+                className="ml-auto text-gray-400 p-2 rounded-md 
+                hover:bg-gray-200 transition-colors">
                     <Trash2 size={20} className="text-gray-500" />
                 </button>
             </label>
